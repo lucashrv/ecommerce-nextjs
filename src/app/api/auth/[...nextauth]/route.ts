@@ -22,11 +22,7 @@ const handler = NextAuth({
           credentials: "include",
         });
 
-        const text = await res.text();
-
-        const user = JSON.parse(text);
-
-        console.log(user);
+        const user = await res.json();
 
         if (res.ok && user) return user;
 
