@@ -13,30 +13,24 @@ const handler = NextAuth({
       async authorize(credentials) {
         const email = credentials?.email;
         const password = credentials?.password;
-        if (!email || !password) {
-          console.warn("Credenciais incompletas", { email, password });
-          return null;
-        }
+        if (!email || !password) return null;
 
-        try {
-          const res = await fetch(`${API_URL}/auth/login`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password }),
-            credentials: "include",
-          });
+        const res = await fetch(`${API_URL}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+          credentials: "include",
+        });
 
-          const text = await res.text();
-          console.log("Usuario: ", text);
+        const text = await res.text();
 
-          if (!res.ok) return null;
+        const user = JSON.parse(text);
 
-          const user = JSON.parse(text);
-          return user;
-        } catch (err) {
-          console.error(err);
-          return null;
-        }
+        console.log(user);
+
+        if (res.ok && user) return user;
+
+        return null;
       },
     }),
   ],

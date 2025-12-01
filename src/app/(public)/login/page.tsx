@@ -4,11 +4,12 @@ import { FormEvent } from "react";
 import { signIn } from "next-auth/react";
 
 export default function Login() {
-  async function handleLogin(e: FormEvent<HTMLFormElement>) {
+  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     const form = new FormData(e.currentTarget);
-    const email = String(form.get("email") || "");
-    const password = String(form.get("password") || "");
+    const email = form.get("email") ?? "";
+    const password = form.get("password") ?? "";
 
     await signIn("credentials", {
       email,
@@ -16,12 +17,16 @@ export default function Login() {
       redirect: true,
       callbackUrl: "/",
     });
-  }
+  };
 
   return (
     <form onSubmit={handleLogin}>
-      <input name="email" placeholder="Email" />
-      <input name="password" type="password" placeholder="Senha" />
+      <label>Email</label>
+      <input name="email" placeholder="Email" required />
+
+      <label>Senha</label>
+      <input name="password" type="password" placeholder="Senha" required />
+
       <button type="submit">Entrar</button>
     </form>
   );
