@@ -1,13 +1,11 @@
 import z from "zod";
+import { msg } from "./_messages";
 
 export const loginSchema = z.object({
-  email: z
-    .email({ message: "Deve conter um email válido" })
-    .min(1, { message: "Campo obrigatório" })
-    .max(255),
+  email: z.email({ message: msg.email }).max(255),
   password: z
     .string()
-    .min(6, { message: "Senha deve ter pelo menos 6 caracteres" })
+    .min(6, { message: msg.min(6) })
     .max(255),
 });
 
